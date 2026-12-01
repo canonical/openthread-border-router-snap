@@ -2,9 +2,10 @@ name: PR - Build and test snap
 
 on:
   pull_request:
-    branches: [ main ]
-  # Manual runs build and test the selected ref without publishing.
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -20,6 +21,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           lfs: true
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Build snap
